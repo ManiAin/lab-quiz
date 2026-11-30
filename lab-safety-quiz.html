@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اكتشف الخطر – صحتك وسلامتك أولاً</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#0A1123;--card:#3A3E6C;--tx:#fff;--mu:#959BB5;--ub:#8387C3;--cg:#959BB5;--cl:#8A8CAC;--bk:#0A1123;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;min-height:100%}
+.app{max-width:1000px;margin:auto;padding:16px}
+h1{margin:6px 0 2px;text-align:center;font-size:clamp(22px,4vw,34px);font-weight:800}
+.sub{text-align:center;color:var(--cg);margin:0 0 12px}
+.hid{display:none!important}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 6px 24px #8387C333;border:1px solid var(--ub);margin:12px 0}
+.hint{text-align:center;color:var(--tx);padding:14px;background:var(--card);border:1px solid var(--ub);border-radius:16px;margin:10px 0}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+#cnt{font-weight:700;background:var(--ub);color:var(--bk);padding:4px 14px;border-radius:99px;white-space:nowrap}
+.prog{flex:1;height:8px;background:var(--card);border-radius:9px;overflow:hidden}
+#pb{display:block;height:100%;background:var(--ub);border-radius:9px;transition:width .5s}
+.q{font-size:clamp(18px,3vw,25px);font-weight:700;text-align:center;margin:12px 0}
+.stage{background:var(--card);border:1px solid var(--ub);border-radius:22px;padding:8px;box-shadow:0 6px 24px #8387C333;opacity:0}
+.stage.in{animation:fi .5s forwards}
+@keyframes fi{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+svg{width:100%;height:auto;display:block;border-radius:16px}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 22px;cursor:pointer;background:var(--ub);color:var(--bk);transition:transform .15s,opacity .15s}
+button:hover:not(:disabled){transform:translateY(-2px)}
+button:disabled{opacity:.4;cursor:default}
+.opt:disabled{opacity:1;cursor:default}
+.b2{background:var(--cg);color:var(--bk)}.b3{background:var(--cl);color:var(--bk)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+input{font:inherit;padding:11px 16px;border-radius:99px;border:2px solid var(--ub);background:var(--bk);color:var(--tx);min-width:220px;text-align:center}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{border-radius:16px;text-align:right;background:var(--card);color:var(--tx);border:2px solid var(--ub);padding:13px 18px;font-weight:500;line-height:1.7}
+.opt.ok{background:var(--ub);border-color:var(--tx);color:var(--bk)}
+.opt.ok::before{content:"✓ "}
+.opt.no{background:var(--cl);border:2px dashed var(--bk);color:var(--bk)}
+.opt.no::before{content:"✗ "}
+.fb{text-align:center;font-size:20px;font-weight:800;margin:10px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.col{border-radius:16px;padding:14px 16px;color:var(--bk);animation:fi .4s}
+.col b{display:block;margin-bottom:6px;font-size:18px}.col p{margin:0;line-height:1.8}
+.c1{background:var(--cg)}.c2{background:var(--ub)}.c3{background:var(--cl)}
+.tabs{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.tabs button.on{background:var(--tx);color:var(--bk)}
+#bd{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#bd li{display:grid;grid-template-columns:36px 1fr auto auto;gap:10px;align-items:center;background:var(--bk);border-radius:12px;padding:8px 12px}
+#bd li b{background:var(--ub);color:var(--bk);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+#bd li:nth-child(1) b{background:var(--tx)}#bd li:nth-child(2) b{background:var(--cg)}#bd li:nth-child(3) b{background:var(--cl)}
+#bd li.e{opacity:.5}#bd li.me{outline:3px solid var(--tx)}
+#bd em{font-style:normal;color:var(--cg)}#bd i{font-style:normal;font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 10px;text-align:right;border-bottom:1px solid var(--ub)}
+.big{font-size:clamp(34px,8vw,60px);font-weight:800;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>اكتشف الخطر – صحتك وسلامتك أولاً 🛡️</h1>
+<p class="sub">مسابقة الصحة والسلامة داخل مختبر الحاسوب</p>
+<div class="tabs hid" id="tabs"><button id="tP">المتسابق</button><button id="tT">لوحة المعلمة</button></div>
+<div class="hint" id="err">جارٍ التحميل…</div>
+
+<section id="vJoin" class="card hid" style="text-align:center">
+<h2>أدخل اسمك للمشاركة</h2>
+<input id="nm" maxlength="20" placeholder="اسم الطالب" autocomplete="off">
+<div class="ctrl"><button id="jb">دخول</button></div>
+<div id="jm" style="font-weight:700"></div>
+</section>
+<section id="vWait" class="card hid" style="text-align:center"><h2>تم تسجيل دخولك ✓</h2><p>بانتظار أن تبدأ المعلمة المسابقة… ستظهر لك الأسئلة تلقائياً.</p></section>
+<section id="vReady" class="card hid" style="text-align:center"><h2>بدأت المسابقة! 🚀</h2><p>سيبدأ احتساب وقتك عند الضغط على الزر. أجب بتركيز وبسرعة.</p><div class="ctrl"><button id="sb">ابدأ الآن</button></div></section>
+<section id="vClosed" class="card hid" style="text-align:center"><h2>أُغلقت المسابقة</h2><p>انتظروا المعلمة لبدء مسابقة جديدة.</p></section>
+
+<section id="vQuiz" class="hid">
+<div class="bar"><span id="cnt"></span><div class="prog"><i id="pb"></i></div></div>
+<div class="stage" id="stage"></div>
+<div class="q" id="qt"></div>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="ctrl"><button class="b2 hid" id="kb">اعرف الإجابة الصحيحة</button><button class="hid" id="nx">السؤال التالي</button></div>
+<div id="ex"></div>
+</section>
+
+<section id="vDone" class="card hid" style="text-align:center">
+<h2>أنهيت جميع الأسئلة 🎉</h2>
+<div class="big" id="rk"></div>
+<p id="rd"></p>
+<p>لا يمكن إعادة المحاولة بعد إنهاء المسابقة.</p>
+</section>
+
+<section id="vTeacher" class="card hid">
+<h2>لوحة تحكم المعلمة</h2>
+<p id="ts" style="font-weight:700"></p>
+<div class="ctrl"><button id="tStart">بدء المسابقة</button><button id="tClose" class="b3">إغلاق المسابقة</button><button id="tReset" class="b2">إعادة المسابقة من البداية</button></div>
+<table><thead><tr><th>الاسم</th><th>الحالة</th><th>الصحيحة</th><th>الوقت</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+
+<p style="text-align:center;margin:4px"><a href="#" id="tl" style="color:var(--cg)">دخول المعلمة</a></p>
+<div class="card hid" id="lgc" style="text-align:center"><p>الصقي مفتاح المعلمة (محتوى ملف teacher-key.txt)</p><textarea id="lk" dir="ltr" rows="4" style="width:100%;box-sizing:border-box;border-radius:12px;padding:8px;background:var(--bk);color:var(--tx);border:2px solid var(--ub)"></textarea><div class="ctrl"><button id="lb">دخول</button></div><div id="lm" style="font-weight:700"></div></div>
+<section class="card" id="boardCard"><h2 style="margin-top:0">لوحة الترتيب المباشرة 🏆</h2><ol id="bd"></ol></section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>setTimeout(function(){if(!window.__ready){var e=document.getElementById('err');e.textContent='تعذّر تشغيل اللعبة. تأكد من الاتصال بالإنترنت ثم أعد فتح الرابط.';e.classList.remove('hid')}},5000)</script>
+<script>
+window.__ready=true;
+/* غرفة المسابقة: معرّف عشوائي خاص بهذه النسخة. المفتاح العام للمعلمة فقط (المفتاح الخاص في ملف teacher-key.txt) */
+const ROOM="a05ac2b94f45",NS="lqz-"+ROOM,TPK={"kty":"EC","crv":"P-256","x":"eaWFmhC4ZLv78iqgIdnkypzh6sPSCVXPCNwWcH1h6QY","y":"YrmbqhnWE-3guWX8jG9HbcExwivhRuuiZ6UBWE9CMuU"};
+/* بيانات خادم HiveMQ Cloud الخاص بك (اتركيها فارغة لاستخدام الخوادم العامة) */
+const HOST="",MQ_USER="",MQ_PASS="";
+const BR=HOST?["wss://"+HOST+":8884/mqtt"]:["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
+const SUB=!!(window.crypto&&crypto.subtle),enc=new TextEncoder();
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ALG={name:"ECDSA",namedCurve:"P-256"},SG={name:"ECDSA",hash:"SHA-256"};
+const sign=async(k,s)=>SUB?b64(await crypto.subtle.sign(SG,k,enc.encode(s))):"";
+const verify=async(j,s,sg)=>{if(!SUB)return true;try{const k=await crypto.subtle.importKey("jwk",j,ALG,false,["verify"]);return await crypto.subtle.verify(SG,k,ub(sg),enc.encode(s))}catch(e){return false}};
+const pidOf=async j=>SUB?[...new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(j.x+j.y)))].slice(0,8).map(x=>x.toString(16).padStart(2,"0")).join(""):"p"+Math.random().toString(36).slice(2,10);
+/* ======================================================= */
+
+const C={sl:'#3A3E6C',pe:'#959BB5',bl:'#8A8CAC',mi:'#8387C3'},K='#0A1123',PA='#0A1123',SK='#fff';
+const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const L=(d,w,c)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const Ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const T=(x,y,t,sz,f)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" font-weight="700" fill="${f}" font-family="Tajawal,sans-serif">${t}</text>`;
+const head=(x,y)=>Ci(x,y,17,SK)+`<path d="M${x-17} ${y}A17 17 0 0 1 ${x+14} ${y-10}Z" fill="#0A1123"/>`+Ci(x+9,y+1,2,K);
+const room=()=>R(0,0,800,300,'#959BB5')+R(0,300,800,150,'#8A8CAC')+R(0,296,800,6,'#3A3E6C')+R(330,55,120,115,'#8387C3',6)+L('M390 55V170M330 112H450',4,'#fff')+`<rect x="330" y="55" width="120" height="115" rx="6" fill="none" stroke="#3A3E6C" stroke-width="4"/>`;
+const ws=(ox,o={})=>{
+ const{lean=0,neck=0,hy=0,mx=250,mon=0,cross=0}=o,hx=70,sx=hx+lean,sy=272+lean*.25,hdx=sx+4+neck,hdy=sy-32+hy,y0=300-mon;
+ let s=`<g transform="translate(${ox} 0)">`+R(42,282,7,66,'#8387C3',3)+R(44,344,72,8,'#8387C3',3)+R(76,352,6,40,'#3A3E6C')+L('M48 396H104',5,'#3A3E6C')+Ci(50,401,5,K)+Ci(102,401,5,K);
+ s+=cross?L(`M${hx} 338H${hx+55}L${hx+20} 402`,15,PA)+L(`M${hx} 328H${hx+60}L${hx+104} 348`,15,PA)+R(hx+98,338,16,18,K,5):L(`M${hx} 338H${hx+58}V400`,15,PA)+R(hx+50,398,28,9,K,4);
+ s+=L(`M${hx} 338Q${hx-(lean?16:0)} 306 ${sx} ${sy}`,28,C.sl)+L(`M${sx} ${sy}L${hdx-2} ${hdy+14}`,9,SK)+head(hdx,hdy)+L(`M${sx} ${sy+4}L${sx+24} 314L170 297`,10,'#8387C3');
+ s+=R(130,300,230,12,'#3A3E6C',3)+R(138,312,8,98,'#0A1123')+R(344,312,8,98,'#0A1123')+R(150,293,60,7,'#959BB5',2);
+ s+=(mon?R(mx-22,y0,58,mon,'#8387C3',2)+R(mx-22,y0+mon/2,58,2,'#3A3E6C'):'')+R(mx+2,y0-16,7,16,K)+R(mx-12,y0-4,38,4,K,2)+R(mx,y0-86,12,72,K,4)+R(mx-3,y0-83,4,66,'#fff',2);
+ return s+'</g>';
+};
+const st=(x,o)=>{const l=o.lean||0,sx=x+l,[ex,ey,hx,hy]=o.arm;
+ return L(`M${x} 330L${x-8} 404`,15,PA)+L(`M${x} 330L${x+14} 404`,15,PA)+R(x-12,402,26,8,K,4)+R(x+6,402,26,8,K,4)+L(`M${x} 330L${sx} 240`,28,C.sl)+L(`M${sx} 240V222`,8,SK)+head(sx+3,206)+L(`M${sx} 250L${ex} ${ey}L${hx} ${hy}`,10,'#8387C3');};
+const tower=x=>R(x,330,56,76,'#8387C3',4)+[0,1,2,3,4].map(i=>L(`M${x+8} ${345+i*8}H${x+30}`,2,'#3A3E6C')).join('')+Ci(x+44,342,3,'#fff');
+
+/* كل سؤال: صورة بخطأ واحد فقط. o[0] هي الإجابة الصحيحة (يُخلط ترتيب الخيارات عشوائياً لكل طالب) */
+const S=[
+{n:'انحناء الظهر أثناء الجلوس',svg:()=>ws(0,{lean:45,neck:20})+ws(400),q:'ما الطريقة الصحيحة لتجنب هذه المشكلة؟',
+ o:['ضبط وضعية الجلوس وإبقاء الظهر مستقيماً ملاصقاً لمسند الكرسي','الاقتراب أكثر من الشاشة لرؤية النص بوضوح','وضع الشاشة على صناديق لرفعها','تناول وجبة خفيفة بجانب الجهاز لتنشيط الجسم'],
+ p:'الطالب يجلس بظهر منحنٍ وبعيداً عن مسند الكرسي.',r:'آلام في الظهر والرقبة والكتفين وإجهاد للعمود الفقري مع الوقت.',s:'الجلوس بظهر مستقيم ملاصق للمسند والقدمان مسطحتان على الأرض.'},
+{n:'الاقتراب الشديد من الشاشة',svg:()=>ws(0)+ws(400,{lean:80,neck:30}),q:'ما المسافة الصحيحة بين العينين والشاشة؟',
+ o:['نحو طول ذراع، أي 50 إلى 70 سم تقريباً','نحو 20 سم مع خفض سطوع الشاشة','أقرب ما يمكن حتى تتضح الحروف الصغيرة','أي مسافة بشرط أن تكون الشاشة أعلى من مستوى العينين'],
+ p:'وجه الطالب قريب جداً من الشاشة.',r:'إجهاد وجفاف العينين وصداع وضعف التركيز.',s:'الجلوس على مسافة نحو ذراع من الشاشة، وتكبير الخط بدل الاقتراب منها.'},
+{n:'ارتفاع الشاشة غير مناسب',svg:()=>ws(0)+ws(400,{mon:62,hy:-6}),q:'كيف نضبط موضع الشاشة بشكل صحيح؟',
+ o:['جعل أعلى الشاشة بمستوى العينين تقريباً دون رفع الرأس','رفعها فوق مستوى النظر لتجنب انعكاس الضوء','خفضها إلى مستوى الركبتين لتخفيف إجهاد العين','ترك الشاشة والجلوس بساق فوق ساق'],
+ p:'الشاشة موضوعة على صناديق أعلى من مستوى العينين فيضطر الطالب لرفع رأسه.',r:'شد في الرقبة وصداع وإجهاد في الكتفين.',s:'ضبط ارتفاع الشاشة قرب مستوى العينين وإمالتها قليلاً.'},
+{n:'الجلوس الطويل دون راحة للعينين',svg:()=>ws(0)+ws(400)+Ci(200,105,32,'#fff')+`<circle cx="200" cy="105" r="32" fill="none" stroke="${C.sl}" stroke-width="5"/>`+L('M200 105V84M200 105L217 113',3,K)+T(200,160,'٣ ساعات متواصلة',14,'#0A1123')+T(98,222,'z z',16,'#0A1123'),
+ q:'ما القاعدة الصحيحة لحماية العينين عند الاستخدام الطويل؟',
+ o:['قاعدة 20-20-20: كل 20 دقيقة انظر إلى شيء يبعد نحو 6 أمتار لمدة 20 ثانية','زيادة سطوع الشاشة إلى أقصى حد لتقليل الجهد','الاقتراب من الشاشة وتقليل عدد مرات الرمش','إغلاق العينين دقيقة واحدة كل خمس ساعات'],
+ p:'الطالب يحدق في الشاشة ثلاث ساعات متواصلة دون استراحة.',r:'جفاف العينين وتشوش الرؤية وصداع وإرهاق عام.',s:'تطبيق قاعدة 20-20-20، والوقوف والتمدد كل 30 إلى 60 دقيقة.'},
+{n:'سلك كهربائي مكشوف',svg:()=>ws(0)+ws(400)+L('M262 300Q250 345 300 376',3,K)+L('M258 328L266 346',6,'#fff')+L('M272 334l7-7-3 9 7-7',2,'#fff')+R(280,388,92,11,'#fff',3)+R(296,376,12,13,K,2),
+ q:'ما التصرف الصحيح عند ملاحظة سلك مكشوف؟',
+ o:['عدم لمسه وإبعاد الآخرين عنه وإبلاغ المشرف فوراً','تغطيته بشريط لاصق عادي ومتابعة العمل','فصل القابس بسرعة بيد مبللة','تحريكه خلف الطاولة حتى لا يراه أحد'],
+ p:'عازل السلك تالف ونحاسه ظاهر ويتطاير منه شرر.',r:'صعقة كهربائية وشرارات وخطر حريق.',s:'عدم اللمس والإبلاغ الفوري لاستبدال السلك، وفحص الأسلاك دورياً.'},
+{n:'مشروب بجانب الحاسوب',svg:()=>ws(0)+ws(400)+R(285,276,17,24,'#fff',4)+R(285,279,17,6,'#0A1123')+L('M302 282q8 2 0 12',3,'#fff')+L('M290 268q-4-5 0-9M297 268q-4-5 0-9',2,'#fff'),
+ q:'ما التصرف الصحيح بخصوص المشروبات في المختبر؟',
+ o:['تركها خارج المختبر وعدم إدخالها قرب الأجهزة','وضعها خلف الشاشة بعيداً عن لوحة المفاتيح','استخدام كوب مفتوح مع الإمساك به أثناء الكتابة','شربها فقط حين يكون الجهاز مطفأً'],
+ p:'كوب سائل ساخن موضوع بجانب الشاشة ولوحة المفاتيح.',r:'انسكابه قد يتلف الجهاز ويسبب ماساً كهربائياً أو حريقاً.',s:'منع إدخال المشروبات إلى المختبر وتركها في مكان مخصص خارجه.'},
+{n:'تحميل زائد على مقبس واحد',svg:()=>ws(0)+ws(400)+R(580,388,125,11,'#fff',3)+['#0A1123','#8387C3','#fff','#3A3E6C','#0A1123'].map((c,i)=>{const x=592+i*22;return R(x,376,10,12,K,2)+L(`M${x+5} 376Q${x-30+i*18} 340 ${560+i*45} 312`,3,c)}).join(''),
+ q:'ما الطريقة الآمنة لتشغيل أجهزة كثيرة؟',
+ o:['توزيعها على مقابس مناسبة دون تحميل مشترك واحد فوق طاقته','وصل مشترك بمشترك آخر لزيادة المنافذ','تغطية المشترك بقماش لحمايته من الغبار','ترك الأجهزة تعمل طوال الليل لتفادي إعادة تشغيلها'],
+ p:'أجهزة كثيرة موصولة بمشترك واحد.',r:'ارتفاع الحرارة وانصهار الأسلاك واشتعال حريق.',s:'توزيع الأجهزة على عدة مقابس، وعدم التوصيل المتسلسل، وفحص المشتركات.'},
+{n:'أسلاك على أرضية الممر',svg:()=>ws(0)+ws(400)+L('M262 300Q252 360 300 412Q420 440 560 426L604 420',4,K)+R(600,404,30,18,'#fff',3),
+ q:'ما الطريقة الصحيحة للتعامل مع الأسلاك الطويلة؟',
+ o:['تمريرها بعيداً عن الممرات وتثبيتها بمثبتات أو داخل مجرى','لفها حول ساق الكرسي لتبقى مرتبة','تركها على الأرض مع الانتباه عند المشي','شدّها بقوة حتى تصبح مستقيمة'],
+ p:'سلك ممدود على أرضية الممر بين الطاولات.',r:'تعثر وسقوط وإصابات، وقد يسحب الجهاز فيسقط.',s:'تمرير الأسلاك خلف الطاولات أو تثبيتها بمثبتات أو مجاري أرضية.'},
+{n:'لمس الأجهزة بيدٍ مبللة',svg:()=>ws(0)+st(570,{lean:14,arm:[648,268,712,262]})+R(722,238,28,34,'#fff',5)+R(730,248,4,8,K)+R(738,248,4,8,K)+R(704,254,18,14,K,3)+[[708,278],[713,293],[707,308]].map(p=>`<path d="M${p[0]} ${p[1]}q-4 7 0 10q4-3 0-10" fill="#fff"/>`).join('')+`<ellipse cx="710" cy="408" rx="40" ry="6" fill="#8387C3"/>`,
+ q:'ماذا نفعل قبل لمس القابس أو أي جهاز كهربائي؟',
+ o:['تجفيف اليدين تماماً وسحب القابس من رأسه لا من السلك','لمسه بسرعة قبل أن يصل الماء إلى القابس','مسح القابس بقطعة قماش مبللة قبل التوصيل','سحب السلك بقوة لفصل الجهاز بسرعة'],
+ p:'طالب يمسك القابس وهو مبلل اليدين وبجانبه ماء على الأرض.',r:'الماء ناقل للكهرباء فيزداد خطر الصعق الكهربائي.',s:'تجفيف اليدين جيداً، وإبعاد السوائل عن المقابس، وسحب القابس من رأسه.'},
+{n:'انسداد فتحات تهوية الجهاز',svg:()=>ws(0)+ws(400)+tower(180)+tower(580)+R(560,338,76,64,'#959BB5',3)+R(560,338,76,12,'#3A3E6C')+R(590,338,10,64,'#fff')+`<path d="M628 340q16 20 6 60l-40 4q10-30-6-60z" fill="#3A3E6C"/>`,
+ q:'كيف نحافظ على تهوية الأجهزة؟',
+ o:['ترك مسافة حرة حول فتحات التهوية وعدم وضع أشياء عليها','تغطية الجهاز بقماش لحمايته من الغبار','وضع الجهاز داخل صندوق مغلق لتقليل الضوضاء','مسح الفتحات بقطعة مبللة وهو يعمل'],
+ p:'صندوق ومعطف يغطيان فتحات تهوية جهاز الحاسوب.',r:'سخونة زائدة وتعطل الجهاز وربما اشتعاله.',s:'إبقاء الفتحات مكشوفة بمسافة حرة، وعدم وضع أي شيء على الجهاز.'},
+{n:'إعاقة مخرج الطوارئ',svg:()=>ws(0)+R(630,140,110,262,'#3A3E6C',4)+R(645,155,80,110,'#8A8CAC',3)+R(655,108,60,24,'#fff',4)+T(685,126,'مخرج',15,'#0A1123')+R(640,332,62,70,'#959BB5',3)+R(662,272,52,60,'#8387C3',3)+R(650,360,40,4,'#fff'),
+ q:'ما التصرف الصحيح تجاه مخارج الطوارئ؟',
+ o:['إبقاؤها وممراتها خالية دائماً','وضع الصناديق أمامها بشكل مؤقت فقط','إغلاقها بقفل طوال اليوم لمنع الدخول','تغطيتها بلوحة لتحسين مظهر المختبر'],
+ p:'صناديق مكدسة أمام باب الطوارئ تسد الطريق إليه.',r:'تعطيل الإخلاء عند الحريق أو الخطر وزيادة احتمال الإصابات.',s:'إبقاء المخارج وممرات الإخلاء خالية دائماً وعدم تخزين أي شيء أمامها.'},
+{n:'حمل الأجهزة بطريقة خاطئة',svg:()=>ws(400)+st(230,{arm:[242,292,254,326]})+R(40,352,92,8,'#8387C3',3)+R(50,360,6,36,'#3A3E6C')+R(116,360,6,36,'#3A3E6C')+Ci(53,402,6,K)+Ci(119,402,6,K)+L('M40 352V292H58',5,'#3A3E6C')+L('M254 326L272 352',2.5,K)+`<g transform="rotate(18 272 352)">`+R(264,352,80,52,K,4)+R(269,357,70,42,'#fff',2)+'</g>'+L('M290 400Q330 420 380 404T450 414',3,K),
+ q:'كيف نحمل الشاشة أو الجهاز بأمان؟',
+ o:['فصل الأسلاك أولاً ثم حمله بيدين قريباً من الجسم أو استخدام عربة','حمله بيد واحدة من سلكه لتوفير الوقت','نقله وهو موصول بالكهرباء حتى لا يُعاد تشغيله','حمله مع جر الأسلاك خلفه لتفادي لفها'],
+ p:'الطالب يحمل الشاشة بيد واحدة من سلكها والأسلاك تُجر على الأرض.',r:'سقوط الجهاز وتلفه وإصابة القدم، أو التعثر بالأسلاك.',s:'فصل الأسلاك أولاً، وحمل الجهاز بيدين قرب الجسم أو استخدام عربة وطلب المساعدة.'}
+];
+
+const $=id=>document.getElementById(id),n2=n=>(+n).toLocaleString('ar-EG'),N=S.length,MAX=14;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cmp=(a,b)=>Math.round(a.ms/1000)-Math.round(b.ms/1000)||b.correct-a.correct||a.ms-b.ms;
+const fmt=ms=>{const s=Math.round(ms/1000);return n2(Math.floor(s/60))+':'+n2(s%60).padStart(2,'٠')};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const VIEWS=['vJoin','vWait','vReady','vClosed','vQuiz','vDone','vTeacher'];
+const show=v=>VIEWS.forEach(x=>$(x).classList.toggle('hid',x!==v));
+
+let lastG=null,lastP=null,uid,isT=false,TK=null,MK=null,PUB=null,seq=0,ready=false,CL=[],G={status:'lobby',round:1},P=new Map(),key='',tab='P',qi=0,cor=0,t0=0,opts=[],answered=false,hold=false,wq=Promise.resolve(),resetArm=false;
+const strip=({id,ms,...r})=>r;
+const pubAll=(t,p)=>CL.forEach(c=>{try{c.publish(t,p,{retain:true,qos:1})}catch(e){}});
+async function pub(patch,replace){
+ const d={...(replace?{}:strip(P.get(uid)||{})),...patch,pk:PUB};seq=Math.max(Date.now(),seq+1);d.q=seq;
+ const m=JSON.stringify(d),s=await sign(MK,m);
+ P.set(uid,{id:uid,...d,ms:d.fin&&d.t0?d.fin-d.t0:0});render();lastP=JSON.stringify({m,s});pubAll(NS+'/p/'+uid,lastP);
+}
+const save=(id,d)=>pub(d);
+const setErr=t=>{$('err').textContent=t;$('err').classList.toggle('hid',!t)};
+const myDoc=()=>{const d=P.get(uid);return d&&d.round==G.round?d:null};
+const cur=()=>[...P.values()].filter(p=>p.round==G.round).sort((x,y)=>(x.jt||0)-(y.jt||0)||(x.id<y.id?-1:1)).slice(0,MAX);
+
+function board(){
+ const done=cur().filter(p=>p.status=='done').sort(cmp);let h='';
+ for(let i=0;i<MAX;i++){const p=done[i];
+  h+=p?`<li class="${p.id==uid?'me':''}"><b>${n2(i+1)}</b><span>${esc(p.name)}${p.id==uid?' (أنت)':''}</span><em>${fmt(p.ms)}</em><i>${n2(p.correct)}/${n2(N)}</i></li>`:`<li class="e"><b>${n2(i+1)}</b><span>—</span></li>`}
+ $('bd').innerHTML=h;
+}
+function teacher(){
+ const a=cur(),dn=a.filter(p=>p.status=='done').length,pl=a.filter(p=>p.status=='playing').length;
+ const lb={lobby:'بانتظار البدء',running:'المسابقة جارية',closed:'مغلقة'}[G.status];
+ $('ts').textContent=`الحالة: ${lb} | دخلوا: ${n2(a.length)} من ${n2(MAX)} | يلعبون: ${n2(pl)} | أنهوا: ${n2(dn)}`;
+ $('tb').innerHTML=a.sort((x,y)=>x.name.localeCompare(y.name,'ar')).map(p=>`<tr><td>${esc(p.name)}</td><td>${p.status=='done'?'أنهى ✓':p.status=='playing'?'يلعب ('+n2(p.idx||0)+'/'+n2(N)+')':'دخل ولم يبدأ'}</td><td>${p.status=='done'?n2(p.correct)+'/'+n2(N):'—'}</td><td>${p.status=='done'?fmt(p.ms):'—'}</td></tr>`).join('')||'<tr><td colspan="4">لم يدخل أحد بعد</td></tr>';
+ $('tStart').disabled=G.status=='running';$('tClose').disabled=G.status!='running';
+}
+function doneView(d){
+ const done=cur().filter(p=>p.status=='done').sort(cmp),r=done.findIndex(p=>p.id==uid)+1;
+ $('rk').textContent='المركز '+n2(r);$('rd').textContent=`وقتك ${fmt(d.ms)} | إجابات صحيحة ${n2(d.correct)} من ${n2(N)}`;
+}
+function render(){
+ board();if(isT)teacher();
+ if(isT&&tab=='T'){show('vTeacher');key='';return}
+ const d=myDoc();
+ const k=!d?'join':d.status=='done'?(hold?'quiz':'done'):d.status=='playing'?(G.status=='closed'&&!hold?'closed':'quiz'):G.status=='running'?'ready':G.status=='closed'?'closed':'wait';
+ if(k=='done')doneView(d);
+ if(k=='join'&&P.get(uid)&&P.get(uid).round==G.round)$('jm').textContent='اكتمل عدد المتسابقين (14)';
+ if(k==key)return;key=k;
+ if(k=='quiz'&&!hold){cor=d.correct||0;t0=d.t0;qi=d.idx||0;showQ()}
+ show({join:'vJoin',wait:'vWait',ready:'vReady',closed:'vClosed',quiz:'vQuiz',done:'vDone'}[k]);
+}
+function showQ(){
+ const Q=S[qi];answered=false;
+ $('cnt').textContent=`السؤال ${n2(qi+1)} / ${n2(N)}`;$('pb').style.width=qi/N*100+'%';
+ $('stage').innerHTML=`<svg viewBox="0 0 800 450" role="img" aria-label="صورة من مختبر الحاسوب">${room()}${Q.svg()}</svg>`;
+ const s=$('stage');s.classList.remove('in');void s.offsetWidth;s.classList.add('in');
+ $('qt').textContent=Q.q;opts=shuf(Q.o.map((t,k)=>({t,ok:k==0})));
+ $('opts').innerHTML=opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.t}</button>`).join('');
+ $('fb').textContent='';$('ex').innerHTML='';$('kb').classList.add('hid');$('nx').classList.add('hid');
+}
+$('opts').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b||answered)return;answered=true;
+ const k=+b.dataset.k,ok=opts[k].ok,Q=S[qi],last=qi==N-1;
+ document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+ b.classList.add(ok?'ok':'no');
+ $('fb').textContent=ok?'أحسنت! إجابة صحيحة 🌟 استمر بهذا التركيز':'إجابة غير صحيحة، لا بأس، تعلّم من الشرح أدناه 💡';
+ if(!ok)$('kb').classList.remove('hid');
+ $('ex').innerHTML=`<h3>${esc(Q.n)}</h3><div class="cols"><div class="col c1"><b>ما المشكلة في الصورة؟</b><p>${Q.p}</p></div><div class="col c2"><b>لماذا هي خطيرة؟</b><p>${Q.r}</p></div><div class="col c3"><b>الوقاية والتصرف الصحيح</b><p>${Q.s}</p></div></div>`;
+ $('nx').textContent=last?'عرض النتيجة':'السؤال التالي';$('nx').classList.remove('hid');
+ if(ok)cor++;
+ if(last){hold=true;save(uid,{idx:N,correct:cor,status:'done',fin:Date.now()})}else save(uid,{idx:qi+1,correct:cor});
+});
+$('kb').onclick=()=>{opts.forEach((o,k)=>{if(o.ok)document.querySelector(`.opt[data-k="${k}"]`).classList.add('ok')});$('kb').classList.add('hid')};
+$('nx').onclick=()=>{if(qi==N-1){hold=false;key='';render()}else{qi++;showQ()}};
+$('jb').onclick=async()=>{
+ const name=$('nm').value.trim().slice(0,20),m=$('jm');m.textContent='';
+ if(!name){m.textContent='اكتب اسمك أولاً';return}
+ const o=cur().filter(p=>p.id!=uid);
+ if(o.length>=MAX){m.textContent='اكتمل عدد المتسابقين (14)';return}
+ if(o.some(p=>p.name==name)){m.textContent='هذا الاسم مستخدم، اختر اسماً آخر';return}
+ if(!ready){m.textContent='جارٍ الاتصال، حاول بعد لحظات';return}
+ try{await pub({name,round:G.round,status:'joined',idx:0,correct:0,jt:Date.now()},true)}catch(e){m.textContent='تعذّر الدخول، حاول مرة أخرى.'}
+};
+$('sb').onclick=()=>{if(G.status!='running')return;save(uid,{status:'playing',idx:0,correct:0,t0:Date.now()})};
+const setG=async(status,round)=>{seq=Math.max(Date.now(),seq+1);const m=JSON.stringify({st:status,rd:round,q:seq}),s=await sign(TK,m);G={status,round,q:seq};render();lastG=JSON.stringify({m,s});pubAll(NS+'/g',lastG)};
+$('tStart').onclick=()=>setG('running',G.round);
+$('tClose').onclick=()=>setG('closed',G.round);
+$('tReset').onclick=()=>{if(!resetArm){resetArm=true;$('tReset').textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{resetArm=false;$('tReset').textContent='إعادة المسابقة من البداية'},4000);return}resetArm=false;$('tReset').textContent='إعادة المسابقة من البداية';setG('lobby',G.round+1)};
+$('tP').onclick=()=>{tab='P';key='';$('tP').classList.add('on');$('tT').classList.remove('on');render()};
+$('tT').onclick=()=>{tab='T';$('tT').classList.add('on');$('tP').classList.remove('on');render()};
+
+const onMsg=async(topic,buf)=>{
+ if(!buf||!buf.length)return;const t=topic.slice(NS.length+1);let o,d;
+ try{o=JSON.parse(buf.toString());d=JSON.parse(o.m)}catch(e){return}
+ if(t=='g'){if(d.q>(G.q||0)&&await verify(TPK,o.m,o.s)){G={status:d.st,round:d.rd,q:d.q};if(isT)lastG=buf.toString();render()}}
+ else if(t.startsWith('p/')){const id=t.slice(2),old=P.get(id);
+  if(old&&old.q>=d.q)return;
+  if(d.pk&&await pidOf(d.pk)==id&&await verify(d.pk,o.m,o.s)){const c=P.get(id);if(!c||c.q<d.q){P.set(id,{id,...d,ms:d.fin&&d.t0?d.fin-d.t0:0});if(id==uid)lastP=buf.toString();render()}}}
+};
+async function loadTK(txt){try{const k=await crypto.subtle.importKey('jwk',JSON.parse(txt),ALG,false,['sign']);const sg=await sign(k,'t');if(await verify(TPK,'t',sg)){TK=k;try{localStorage.lq_tk=txt}catch(e){}return true}}catch(e){}return false}
+function role(){isT=!!TK;$('tabs').classList.toggle('hid',!isT);if(isT){tab='T';$('tT').classList.add('on');$('tP').classList.remove('on');$('lgc').classList.add('hid')}key='';render()}
+(async()=>{
+ if(!window.mqtt){setErr('تعذّر تحميل مكتبة الاتصال. تأكد من الإنترنت ثم أعد فتح الرابط.');return}
+ let st=null;try{st=JSON.parse(localStorage.lq_mk||'null')}catch(e){}
+ if(SUB){if(!st){const kp=await crypto.subtle.generateKey(ALG,true,['sign','verify']);const pr=await crypto.subtle.exportKey('jwk',kp.privateKey),pu=await crypto.subtle.exportKey('jwk',kp.publicKey);st={pr,pu:{kty:pu.kty,crv:pu.crv,x:pu.x,y:pu.y}};try{localStorage.lq_mk=JSON.stringify(st)}catch(e){}}
+  MK=await crypto.subtle.importKey('jwk',st.pr,ALG,false,['sign']);PUB=st.pu;uid=await pidOf(PUB)}
+ else{PUB={x:'0',y:'0'};uid=await pidOf(PUB)}
+ try{const t=localStorage.lq_tk;if(t&&SUB)await loadTK(t)}catch(e){}
+ BR.forEach(u=>{const c=mqtt.connect(u,{clientId:'lq'+Math.random().toString(16).slice(2),reconnectPeriod:3000,connectTimeout:8000,username:MQ_USER||undefined,password:MQ_PASS||undefined});
+  c.on('connect',()=>{c.subscribe(NS+'/#',{qos:1});setTimeout(()=>{ready=true},800)});c.on('message',onMsg);c.on('error',()=>{});CL.push(c)});
+ let t0=Date.now(),was=false;
+ setInterval(()=>{const on=CL.some(c=>c.connected);
+  if(on&&!was){was=true;setErr('')}
+  if(!on){if(Date.now()-t0>15000)setErr('تعذّر الاتصال بخادم المزامنة. تأكد من الإنترنت وأعد المحاولة.');else if(!was)setErr('جارٍ الاتصال…')}
+ },1000);
+ role();
+ /* إعادة نشر الحالة الموقّعة دورياً لإصلاح أي رسالة مُفسَدة على الخادم */
+ setInterval(()=>{if(isT&&lastG)pubAll(NS+'/g',lastG);if(lastP)pubAll(NS+'/p/'+uid,lastP)},4000);
+ $('tl').onclick=e=>{e.preventDefault();$('lgc').classList.toggle('hid')};
+ $('lb').onclick=async()=>{$('lm').textContent=(await loadTK($('lk').value.trim()))?(role(),''):'المفتاح غير صحيح'};
+})();
+</script>
+</body>
+</html>
